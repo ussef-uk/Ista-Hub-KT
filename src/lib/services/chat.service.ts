@@ -175,7 +175,12 @@ export const chatService = {
     if (uploadError) {
       console.error("Upload error details:", JSON.stringify(uploadError));
       console.error("Error message:", uploadError.message);
-      console.error("Error status:", (uploadError as any)?.status);
+      if (typeof uploadError === "object" && uploadError !== null) {
+  const err = uploadError as { status?: number; message?: string }
+
+  console.error("Error message:", err.message)
+  console.error("Error status:", err.status)
+}
       throw uploadError;
     }
 
